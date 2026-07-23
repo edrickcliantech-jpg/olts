@@ -1,0 +1,349 @@
+
+Warning: Telnet is not a secure protocol, and it is recommended to use Stelnet.
+
+>>User name:root
+>>User password:
+
+
+  Huawei Integrated Access Software (MA5683T).
+  Copyright(C) Huawei Technologies Co., Ltd. 2002-2018. All rights reserved.
+
+  -----------------------------------------------------------------------------
+  User last login information:
+  -----------------------------------------------------------------------------
+  Access Type : Telnet
+  IP-Address  : 192.168.80.200
+  Login  Time : 2026-07-20 19:27:50+08:00
+  Logout Time : 2026-07-20 19:35:21+08:00
+  -----------------------------------------------------------------------------
+
+MA5683T>enable
+
+MA5683T#config
+
+MA5683T(config)#display current-configuration
+{ <cr>|ont<K>|port<K>|section<K>|service-port<K>|simple<K>||<K> }:
+
+  Command:
+          display current-configuration
+[Active: H802SCUN; Standby: --]
+[Patch Info: SPH209]
+[MA5600V800R018: 8500]
+#
+[sysmode]
+  <sysmode>
+ switch adsl mode to rfc2662 vdsl mode to tr129
+ xpon mode switch-to profile-mode
+ voice-spec set vag-num 8
+ protocol support h248
+ system ex-mode backup
+ system workscene msan
+ router mode basic
+#
+[global-config]
+  <global-config>
+ terminal user name buildrun_new_password root *j$1b$pB>=3=4P@*$>J4rV)noF4G>
+Jg91n]>0ZiTsE<<5TS`+I"X_7Vw2$* 7 0000:00:00:00:00:00 2026:06:13:18:04:12 root 1 first-login-info 0 "-----"
+ terminal user name buildrun_new_password smartoltusr *~uc$1b$d0mp,PYuw7$4:l;0r\V(Y.q%f'_]4x&AVe],uBrBJcHR29AW&T5$* 0 2026:05:07:13:25:28 2026:05:07:13:25:28
+root 2 first-login-info 0 "-----"
+ system lock interval 1
+ system lock condition 15
+ terminal user name history_password root *j$1b$QWjB5]>(7)$BudRMOz#IQZ|
+D3RoeuBDhgJSTv(g1VZ.SYQcq0F7$* *j$1b$h!nf<P.rDH$=~QmRj,\xG%])%Z"4E)F/s>-T^
+tcg1hZUcR=8V$6$*
+ traffic table ip index 7 name "SMARTOLT-VOIPMNG-10M" cir 2048 cbs 67536 pir
+10432 pbs 335824 color-mode color-blind priority 2 inner-priority 2
+priority-policy local-setting
+ traffic table ip index 8 name "SMARTOLT-1G-UP" cir 1048064 cbs 2620160 pir
+1048064 pbs 2620160 color-mode color-blind priority 0 priority-policy
+local-setting
+ traffic table ip index 9 name "SMARTOLT-1G-DOWN" cir 1048064 cbs 2620160 pir
+1048064 pbs 2620160 color-mode color-blind priority 0 priority-policy
+local-setting
+ traffic table ip index 31 name "IPOE_50M_DOWN" cir 51200 cbs 640000 pir 51200  pbs 640000 color-mode color-blind priority 0 priority-policy local-setting
+ traffic table ip index 32 name "IPOE_50M_UP" cir 51200 cbs 640000 pir 51200 pbs 640000 color-mode color-blind priority 0 priority-policy local-setting
+ traffic table ip index 41 name "IPOE_30M_DOWN" cir 30720 cbs 384000 pir 30720  pbs 384000 color-mode color-blind priority 0 priority-policy local-setting
+ traffic table ip index 42 name "IPOE_30M_UP" cir 30720 cbs 384000 pir 30720 pbs 384000 color-mode color-blind priority 0 priority-policy local-setting
+ traffic table ip index 51 name "IPOE_100M_DOWN" cir 102400 cbs 1280000 pir
+102400 pbs 1280000 color-mode color-blind priority 0 priority-policy
+local-setting
+ traffic table ip index 52 name "IPOE_100M_UP" cir 102400 cbs 1280000 pir 102400 pbs 1280000 color-mode color-blind priority 0 priority-policy local-setting
+ dba-profile add profile-id 10 profile-name "SMARTOLT_DEFAULT_TCONT_1G" type4
+max 1048000
+ dba-profile add profile-id 12 profile-name "SMARTOLT_DEFAULT_TCONT_XGPON" type4 max 2488000
+ dba-profile add profile-id 13 profile-name "SMARTOLT_DEFAULT_TCONT_XGSPON"
+type4 max 9952000
+ dba-profile add profile-id 14 profile-name "SMARTOLT_DEFAULT_TCONT_1G_EPON"
+type4 max 1000000
+ dba-profile add profile-id 15 profile-name "SMARTOLT_DEFAULT_TCONT_10G_EPON"
+type4 max 9952000
+ dba-profile add profile-id 30 profile-name "IPOE_50M" type4 max 51200
+ dba-profile add profile-id 40 profile-name "IPOE_30M" type4 max 30720
+ dba-profile add profile-id 50 profile-name "IPOE_100M" type4 max 102400
+ ont tr069-server-profile add profile-id 1 profile-name "SmartOLT" url "http:// 10.69.69.1:14501" user "soltcpe" "%#%#~PN9>96c.Bc-Q<3}}|}U,awvF"/;15'Z;&5E]$
+QAjR>U~-4-/<mqvM+:U!!4%#%#"
+ ont wan-profile profile-id 0 profile-name "smartolt"
+  nat enable
+  quit
+ ont policy-route-profile profile-id 0 profile-name "smartolt"
+  policy-route 0 port-based eth 1-8 wlan 1-8 wan 1
+  quit
+ ont-lineprofile epon profile-id 4 profile-name "SMARTOLT_FLEXIBLE_EPON"
+  llid dba-profile-id 14
+  commit
+ ont-lineprofile epon profile-id 5 profile-name "SMARTOLT_FLEXIBLE_10G_EPON"
+  llid dba-profile-id 15
+  commit
+ gpon ont home-gateway config-method omci
+ ont-srvprofile gpon profile-id 1 profile-name "F6610M"
+  ont-port pots 1 eth 4 catv adaptive 1
+  ring check enable
+  commit
+ ont-srvprofile gpon profile-id 2 profile-name "EG8145V5"
+  ont-port pots 1 eth 4 catv adaptive 1
+  ring check enable
+  commit
+ ont-srvprofile gpon profile-id 3 profile-name "AX6610X6"
+  ont-port pots 1 eth 4 catv adaptive 1
+  ring check enable
+  commit
+ ont-srvprofile gpon profile-id 4 profile-name "F670L"
+  ont-port pots 1 eth 4 catv adaptive 1
+  ring check enable
+  commit
+ ont-srvprofile gpon profile-id 20 profile-name "PPPoE_200"
+  ont-port pots adaptive 32 eth adaptive 8
+  commit
+ ont-lineprofile gpon profile-id 0 profile-name "line-profile_default_0"
+  tcont 0 dba-profile-id 2
+  tcont 1 dba-profile-id 0
+  commit
+  quit
+ ont-lineprofile gpon profile-id 1 profile-name "SMARTOLT_FLEXIBLE_GPON"
+  fec-upstream enable
+  tr069-management enable
+  mapping-mode priority
+  tcont 0 dba-profile-id 2
+  tcont 1 dba-profile-id 10
+  tcont 2 dba-profile-id 10
+  tcont 3 dba-profile-id 10
+  gem add 1 eth tcont 1
+  gem add 2 eth tcont 2
+  gem add 3 eth tcont 3
+  gem mapping 1 1 priority 0
+  gem mapping 2 1 priority 2
+  gem mapping 3 1 priority 5
+  commit
+  quit
+ ont-lineprofile gpon profile-id 2 profile-name "SMARTOLT_FLEXIBLE_XGPON"
+  fec-upstream enable
+  tr069-management enable
+  mapping-mode priority
+  tcont 0 dba-profile-id 2
+  tcont 1 dba-profile-id 12
+  tcont 2 dba-profile-id 12
+  tcont 3 dba-profile-id 12
+  gem add 1 eth tcont 1
+  gem add 2 eth tcont 2
+  gem add 3 eth tcont 3
+  gem mapping 1 1 priority 0
+  gem mapping 2 1 priority 2
+  gem mapping 3 1 priority 5
+  commit
+  quit
+ ont-lineprofile gpon profile-id 3 profile-name "SMARTOLT_FLEXIBLE_XGSPON"
+  fec-upstream enable
+  tr069-management enable
+  mapping-mode priority
+  tcont 0 dba-profile-id 2
+  tcont 1 dba-profile-id 13
+  tcont 2 dba-profile-id 13
+  tcont 3 dba-profile-id 13
+  gem add 1 eth tcont 1
+  gem add 2 eth tcont 2
+  gem add 3 eth tcont 3
+  gem mapping 1 1 priority 0
+  gem mapping 2 1 priority 2
+  gem mapping 3 1 priority 5
+  commit
+  quit
+ ont-lineprofile gpon profile-id 30 profile-name "IPOE_VLAN3073"
+  tcont 1 dba-profile-id 30
+  gem add 1 eth tcont 1
+  gem mapping 1 1 vlan 3073
+  commit
+  quit
+ ont-lineprofile gpon profile-id 40 profile-name "IPOE_30M_VLAN3073"
+  tcont 1 dba-profile-id 40
+  gem add 1 eth tcont 1
+  gem mapping 1 1 vlan 3073
+  commit
+  quit
+ ont-lineprofile gpon profile-id 50 profile-name "IPOE_50M_VLAN3073"
+  tcont 1 dba-profile-id 30
+  gem add 1 eth tcont 1
+  gem mapping 1 1 vlan 3073
+  commit
+  quit
+ ont-lineprofile gpon profile-id 60 profile-name "IPOE_100M_VLAN3073"
+  tcont 1 dba-profile-id 50
+  gem add 1 eth tcont 1
+  gem mapping 1 1 vlan 3073
+  commit
+  quit
+#
+[device-config]
+  <device-config>
+ board add 0/0 H805GPFD
+ board add 0/1 H805GPFD
+ board add 0/8 H801X2CS
+#
+[public-config]
+  <public-config>
+ monitor uplink-port traffic port 0/8/0
+ monitor uplink-port traffic port 0/8/1
+ time time-stamp local
+ snmp-agent local-engineid 000007DB0304F938BD4132B0
+ snmp-agent community read %#%#Bw/DURXcd2ko*X!$v1MTkJwr3s~0fOmpN"6\X)!R<DUQ$
+2f7EKD$@v(;\G:=%#%#
+ snmp-agent community write %#%#c%6s$k#O`N\{A4QP*UbJ3uZBDxRO;~4UOE@OmTlS;A7a.
+xfjL#UO'34r;.]V%#%#
+#
+[vlan-config]
+  <vlan-config>
+ vlan 200 smart
+ vlan 800 smart
+ vlan 3073 smart
+ port vlan 200 0/8 0
+ port vlan 200 0/8 1
+ port vlan 800 0/8 0
+ port vlan 800 0/8 1
+ port vlan 3073 0/6 0
+#
+[scu]
+  <scu-0/6>
+interface scu 0/6
+ mdi 0 normal
+#
+[gpon]
+  <gpon-0/0>
+ interface gpon 0/0
+ port 0 ont-auto-find enable
+ port 1 ont-auto-find enable
+ port 2 ont-auto-find enable
+ port 3 ont-auto-find enable
+ port 4 ont-auto-find enable
+ port 5 ont-auto-find enable
+ port 6 ont-auto-find enable
+ port 7 ont-auto-find enable
+ port 8 ont-auto-find enable
+ port 9 ont-auto-find enable
+ port 10 ont-auto-find enable
+ port 11 ont-auto-find enable
+ port 12 ont-auto-find enable
+ port 13 ont-auto-find enable
+ port 14 ont-auto-find enable
+ port 15 ont-auto-find enable
+ ont add 0 0 sn-auth "534B5957B80177B8" omci ont-lineprofile-id 40
+ont-srvprofile-id 3 desc "AX6610X6-IPOE-50M"
+#
+  <gpon-0/1>
+ interface gpon 0/1
+ port 0 ont-auto-find enable
+ port 1 ont-auto-find enable
+ port 2 ont-auto-find enable
+ port 3 ont-auto-find enable
+ port 4 ont-auto-find enable
+ port 5 ont-auto-find enable
+ port 6 ont-auto-find enable
+ port 7 ont-auto-find enable
+ port 8 ont-auto-find enable
+ port 9 ont-auto-find enable
+ port 10 ont-auto-find enable
+ port 11 ont-auto-find enable
+ port 12 ont-auto-find enable
+ port 13 ont-auto-find enable
+ port 14 ont-auto-find enable
+ port 15 ont-auto-find enable
+#
+[platform-config]
+  <platform-config>
+ autosave interval on
+ autosave time off
+ autosave interval 1442
+ autosave interval configuration 60
+ autosave type all
+#
+[bbs-config]
+  <bbs-config>
+ service-port 0 vlan 3073 gpon 0/0/0 ont 0 gemport 1 multi-service user-vlan
+3073 tag-transform translate inbound traffic-table index 42 outbound
+traffic-table index 41
+#
+[config]
+  <config>
+ stp enable
+ mpls label start 8192
+#
+[prevlanif]
+  <prevlanif>
+ interface vlanif1
+ interface vlanif800
+#
+[vlanif]
+  <vlanif1>
+interface vlanif1
+ dhcp-client option60 "HUAWEI U2000"
+ dhcp-client enable
+#
+  <vlanif800>
+interface vlanif800
+ ip address 10.80.0.2 255.255.240.0
+#
+[meth]
+  <meth0>
+interface meth0
+ ip address 192.168.80.88 255.255.255.0
+#
+[null]
+  <null0>
+interface null0
+#
+[aaa]
+  <aaa>
+aaa
+ authentication-scheme "default"
+ #
+ authorization-scheme "default"
+ #
+ accounting-scheme "default"
+ #
+ domain "default"
+ #
+#
+[post-system]
+  <post-system>
+ip route-static 0.0.0.0 0.0.0.0 192.168.80.1
+ip route-static 0.0.0.0 0.0.0.0 10.90.0.1
+ip route-static 0.0.0.0 0.0.0.0 10.74.0.1
+ ntp-service ipv6 server disable
+ ntp-service sync-interval 600
+ ntp-service unicast-server 216.239.35.4
+ ntp-service unicast-server 20.101.57.9
+ ssh user root authentication-type password
+ ssh user smartoltusr authentication-type password
+#
+return
+
+MA5683T(config)#
+
+MA5683T(config)#
+
+  Please check whether system data has been changed, and save data in time
+
+  Configuration console time out, please retry to log on
+
+
+Connection to host lost.
+
+C:\Users\Edrick>

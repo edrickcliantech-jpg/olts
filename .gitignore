@@ -1,0 +1,44 @@
+# Environment & secrets
+.env
+.env.local
+.env.production
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.tox/
+.pytest_cache/
+
+# Database
+*.db
+
+# Logs
+*.log
+logs/
+
+# Node
+node_modules/
+.next/
+.out/
+.vercel
+*.tsbuildinfo
+.pnp.*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Temp/debug (root-level only)
+error.txt
+result.txt
+oltstats.txt

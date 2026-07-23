@@ -1,0 +1,34 @@
++ Thought: 514ms
+Connected! Here's what I found:
+- OLT: Huawei MA5683T
+- Password: Admin@1234 works
+- Shell prompt: MA5683T>
+The working code to connect:
+import paramiko
+import time
+
+client = paramiko.SSHClient()
+client.set_missing_host_key_policy(paramiko.AutoAddPolicy())
+
+client.connect(
+    hostname='ip from input text in add olt',
+    port=port from input add olt,
+    username='from database first value of command_sequence',
+    password='from database second value of command_sequence',
+    look_for_keys=False,
+    allow_agent=False,
+    timeout=10,
+)
+
+shell = client.invoke_shell()
+time.sleep(1)
+
+# Initial banner
+if shell.recv_ready():
+    print(shell.recv(10240).decode('utf-8', errors='ignore'))
+
+# Send commands
+shell.send('scroll 512\r')
+time.sleep(1)
+shell.recv(10240).decode('utf-8', errors='ignore')
+Connection works. What instruction do you want me to follow?

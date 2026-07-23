@@ -1,0 +1,32 @@
+FUTURE PLAN: Authentication + Database Integration
+===================================================
+
+## Auth Flow
+
+User -> POST /auth/login (username + password)
+         -> validates against DB users table
+         -> returns JWT token (contains user_id, role, olt_id)
+
+User -> API request + Bearer JWT
+         -> middleware validates JWT
+         -> middleware attaches user & their OLT config to request
+         -> service layer reads OLT credentials from request context (not .env)
+
+## DB Tables Needed
+
+| Table         | Fields                                                   |
+|---------------|----------------------------------------------------------|
+| users         | id, username, password_hash, role, olt_id (FK)           |
+| olts          | id, host, port, username, password, name, location       |
+| onus          | fsp, onu_id, serial, state, customer_name, last_seen     |
+| alarms        | id, olt_id, alarm_id, name, level, time, cleared         |
+| signal_logs   | onu_id, rx, tx, timestamp                                |
+
+## Code Changes Required
+
+- Remove hardcoded .env credentials
+- SSH connection pool keyed by OLT host (or per-request connections)
+- Middleware for JWT validation
+- Routes check JWT instead of global settings
+- Per-user access control (admin=reboot, viewer=read-only)
+- Multi-OLT support from day one

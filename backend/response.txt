@@ -1,0 +1,53 @@
+ Command:
+          ssh user root 
+                        ^
+  % Incomplete command, the error locates at '^'
+
+MA5683T(config)#terminal password
+                         ^
+  % Unknown command, the error locates at '^'
+
+MA5683T(config)#terminal ?       
+---------------------------------------------
+  Command of config Mode:
+---------------------------------------------
+session               Connection between the user and the system
+unlock                <Group> unlock command group
+user                  User operate (add, delete, modify attribute)
+---------------------------------------------
+  Command of privilege Mode:
+---------------------------------------------
+debugging             Enable/disable debug information to terminal 
+hold                  Lock the terminal
+monitor               Enable/disable information output to current terminal 
+user                  User operate (add, delete, modify attribute)
+user-profile          User profile
+---------------------------------------------
+  Command of user Mode:
+---------------------------------------------
+type                  Set terminal type--ANSI/VT100
+
+MA5683T(config)#terminal user-profile ?
+---------------------------------------------
+  Command of privilege Mode:
+---------------------------------------------
+add                   Add user profile
+delete                Delete user profile
+modify                Modify user profile
+
+MA5683T(config)#terminal user-profile ?
+---------------------------------------------
+  Command of privilege Mode:
+---------------------------------------------
+add                   Add user profile
+delete                Delete user profile
+modify                Modify user profile
+
+MA5683T(config)#terminal user-profile modify ?
+---------------------------------------------
+  Command of privilege Mode:
+---------------------------------------------
+option<E><all,usernameperiod,passwordperiod,starttime,endtime>
+                      Profile attribute<all, endtime, passwordperiod, starttime,                      usernameperiod>
+
+MA5683T(config)#terminal user-profile modify 

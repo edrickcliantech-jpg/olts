@@ -1,0 +1,202 @@
+####################################################
+# STEP 1 - CREATE VLAN
+####################################################
+
+vlan 3073 smart
+
+port vlan 3073 0/6 0
+
+
+####################################################
+# STEP 2 - CREATE TRAFFIC TABLES
+####################################################
+
+#
+# 30Mbps PACKAGE
+#
+
+traffic table ip index 41 name "IPOE_30M_DOWN" cir 30720 cbs 384000 pir 30720 pbs 384000 color-mode color-blind priority 0 priority-policy local-setting
+traffic table ip index 42 name "IPOE_30M_UP" cir 30720 cbs 384000 pir 30720 pbs 384000 color-mode color-blind priority 0 priority-policy local-setting
+
+
+#
+# 50Mbps PACKAGE
+#
+
+traffic table ip index 31 name "IPOE_50M_DOWN" cir 51200 cbs 640000 pir 51200 pbs 640000 color-mode color-blind priority 0 priority-policy local-setting
+traffic table ip index 32 name "IPOE_50M_UP" cir 51200 cbs 640000 pir 51200 pbs 640000 color-mode color-blind priority 0 priority-policy local-setting
+
+
+#
+# 100Mbps PACKAGE
+#
+
+traffic table ip index 51 name "IPOE_100M_DOWN" cir 102400 cbs 1280000 pir 102400 pbs 1280000 color-mode color-blind priority 0 priority-policy local-setting
+traffic table ip index 52 name "IPOE_100M_UP" cir 102400 cbs 1280000 pir 102400 pbs 1280000 color-mode color-blind priority 0 priority-policy local-setting
+
+
+####################################################
+# STEP 3 - CREATE DBA PROFILE
+####################################################
+
+#
+# 30Mbps Upload Allocation
+#
+
+dba-profile add profile-id 40 profile-name "IPOE_30M" type4 max 30720
+
+
+#
+# 50Mbps Upload Allocation
+#
+
+dba-profile add profile-id 30 profile-name "IPOE_50M" type4 max 51200
+
+
+#
+# 100Mbps Upload Allocation
+#
+
+dba-profile add profile-id 50 profile-name "IPOE_100M" type4 max 102400
+
+
+
+####################################################
+# STEP 4 - CREATE GPON LINE PROFILE
+####################################################
+
+
+#
+# 30Mbps LINE PROFILE
+#
+
+ont-lineprofile gpon profile-id 40 profile-name "IPOE_30M_VLAN3073"
+
+ tcont 1 dba-profile-id 40
+
+ gem add 1 eth tcont 1
+
+ gem mapping 1 1 vlan 3073
+
+ commit
+
+ quit
+
+
+
+#
+# 50Mbps LINE PROFILE
+#
+
+ont-lineprofile gpon profile-id 50 profile-name "IPOE_50M_VLAN3073"
+
+ tcont 1 dba-profile-id 30
+
+ gem add 1 eth tcont 1
+
+ gem mapping 1 1 vlan 3073
+
+ commit
+
+ quit
+
+
+
+#
+# 100Mbps LINE PROFILE
+#
+
+ont-lineprofile gpon profile-id 60 profile-name "IPOE_100M_VLAN3073"
+
+ tcont 1 dba-profile-id 50
+
+ gem add 1 eth tcont 1
+
+ gem mapping 1 1 vlan 3073
+
+ commit
+
+ quit
+
+
+
+####################################################
+# STEP 5 - CREATE ONT SERVICE PROFILE
+####################################################
+
+ont-srvprofile gpon profile-id 3 profile-name "AX6610X6"
+
+ ont-port pots 1 eth 4 catv adaptive 1
+
+ ring check enable
+
+ commit
+
+ quit
+
+
+
+####################################################
+# STEP 6 - REGISTER ONT
+####################################################
+
+
+#
+# 30Mbps Customer
+#
+
+ont add 0 0 sn-auth "534B5957B80177B8" omci ont-lineprofile-id 40 ont-srvprofile-id 3 desc "NAME"
+
+
+
+#
+# 50Mbps Customer
+#
+
+ont add 0 0 sn-auth "SERIAL" omci ont-lineprofile-id 50 ont-srvprofile-id 3 desc "IPOE_50M"
+
+
+
+#
+# 100Mbps Customer
+#
+
+ont add 0 0 sn-auth "SERIAL" omci ont-lineprofile-id 60 ont-srvprofile-id 3 desc "IPOE_100M"
+
+
+
+####################################################
+# STEP 7 - CREATE SERVICE PORT
+####################################################
+
+
+#
+# 30Mbps Customer
+#
+# Upload  = Traffic Table 42
+# Download = Traffic Table 41
+#
+
+service-port 0 vlan 3073 gpon 0/0/0 ont 0 gemport 1 multi-service user-vlan 3073 tag-transform translate inbound traffic-table index 42 outbound traffic-table index 41
+
+
+
+#
+# 50Mbps Customer
+#
+# Upload  = Traffic Table 32
+# Download = Traffic Table 31
+#
+
+service-port 0 vlan 3073 gpon 0/0/0 ont 0 gemport 1 multi-service user-vlan 3073 tag-transform translate inbound traffic-table index 32 outbound traffic-table index 31
+
+
+
+#
+# 100Mbps Customer
+#
+# Upload  = Traffic Table 52
+# Download = Traffic Table 51
+#
+
+service-port 0 vlan 3073 gpon 0/0/0 ont 0 gemport 1 multi-service user-vlan 3073 tag-transform translate inbound traffic-table index 52 outbound traffic-table index 51

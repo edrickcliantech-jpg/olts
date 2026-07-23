@@ -1,0 +1,318 @@
+
+# SMART ISP PLATFORM BACKEND DEVELOPMENT SPECIFICATION
+
+## CURRENT PHASE
+
+We are now entering:
+
+Backend Development Phase
+
+Research and investigation are already completed.
+
+The goal is to build the first working backend MVP for a Huawei MA5683T OLT.
+
+---
+
+# IMPORTANT RULES
+
+You are acting as:
+
+- Senior Backend Architect
+- Senior ISP Engineer
+- Huawei GPON Specialist
+- FastAPI Architect
+- Network Automation Engineer
+
+Your task is to produce development-ready backend documentation.
+
+You may generate architecture, folder structure, API specifications, workflows, implementation plans, parsers, and development recommendations.
+
+Before writing any code:
+
+1. Design the complete backend architecture.
+2. Explain every component.
+3. Explain development order.
+4. Explain testing strategy.
+5. Explain API design.
+
+Think like a lead architect building a SmartOLT alternative.
+
+---
+
+# PROJECT GOAL
+
+Build a self-hosted ISP Fiber Management Platform.
+
+Primary Vendor:
+
+Huawei MA5683T
+
+Future Vendors:
+
+- Huawei MA5608T
+- Huawei MA5800
+- ZTE
+- FiberHome
+- VSOL
+
+The system must be designed from day one for multi-vendor support.
+
+---
+
+# MVP GOAL
+
+The first MVP should work WITHOUT:
+
+- Frontend
+- Database
+- Billing
+- Multi-vendor support
+
+The MVP should be testable entirely through Postman.
+
+---
+
+# MANAGEMENT IP
+
+Huawei OLT:
+
+192.168.80.88
+
+Connection Method:
+
+SSH
+
+The backend will connect to the OLT and execute commands.
+
+---
+
+# BACKEND ARCHITECTURE REQUIREMENTS
+
+Design the entire backend around these layers:
+
+## Layer 1 - API Layer
+
+Purpose:
+
+Expose REST endpoints.
+
+Examples:
+
+GET /health
+
+GET /olt/info
+
+GET /olt/boards
+
+GET /onu
+
+GET /onu/autofind
+
+GET /onu/{id}
+
+GET /onu/{id}/signal
+
+GET /alarms
+
+POST /execute-command
+
+Explain:
+
+- Endpoint purpose
+- Input
+- Output
+- Security considerations
+
+---
+
+## Layer 2 - Service Layer
+
+Purpose:
+
+Business logic.
+
+Examples:
+
+OLTService
+
+ONUService
+
+AlarmService
+
+MonitoringService
+
+Explain:
+
+- Responsibility
+- Inputs
+- Outputs
+- Dependencies
+
+---
+
+## Layer 3 - Driver Layer
+
+Purpose:
+
+Vendor abstraction.
+
+Design:
+
+AbstractOLTDriver
+
+HuaweiOLTDriver
+
+Future:
+
+ZTEOLTDriver
+
+FiberHomeOLTDriver
+
+VSOLOLTDriver
+
+Explain:
+
+- Why abstraction is required
+- How future vendors plug in
+
+---
+
+## Layer 4 - SSH Engine
+
+Purpose:
+
+Handle all communication.
+
+Design:
+
+Connection Manager
+
+Command Executor
+
+Output Collector
+
+Session Reuse
+
+Connection Pool
+
+Explain:
+
+- How connections should be maintained
+- Timeout handling
+- Retry strategy
+- Error handling
+
+---
+
+## Layer 5 - Parser Engine
+
+Purpose:
+
+Convert Huawei CLI output into structured JSON.
+
+Example:
+
+Command:
+
+display board 0
+
+Raw Output:
+
+Board Name: H805GPFD
+Status: Normal
+
+Parsed Output:
+
+{
+  "board":"H805GPFD",
+  "status":"Normal"
+}
+
+Explain:
+
+- Parser architecture
+- Parser registry
+- Command mapping
+
+---
+
+# MVP FEATURES
+
+Feature 1: OLT Information
+Feature 2: Board Inventory
+Feature 3: ONU Discovery
+Feature 4: ONU Inventory
+Feature 5: Optical Monitoring
+Feature 6: Alarm Monitoring
+Feature 7: Read-Only Raw Terminal
+
+---
+
+# DEVELOPMENT ROADMAP
+
+Phase 1 - SSH Engine
+Phase 2 - Command Executor
+Phase 3 - Parser Framework
+Phase 4 - OLT APIs
+Phase 5 - ONU APIs
+Phase 6 - Alarm APIs
+Phase 7 - Monitoring APIs
+
+For each phase explain:
+
+- Goal
+- Deliverables
+- Risks
+- Testing
+
+---
+
+# TESTING STRATEGY
+
+All testing will initially be done using:
+
+Postman
+
+Explain:
+
+- Test cases
+- Success criteria
+- Failure scenarios
+- Edge cases
+
+---
+
+# SECURITY DESIGN
+
+Explain:
+
+- Credential storage
+- SSH security
+- Command restrictions
+- Audit logging
+- Session handling
+
+The first MVP must be safe enough to connect to a production Huawei MA5683T.
+
+---
+
+# FINAL OUTPUT REQUIRED
+
+Generate a complete backend development document containing:
+
+1. Architecture Overview
+2. Folder Structure
+3. Layer Design
+4. Driver Design
+5. SSH Engine Design
+6. Parser Design
+7. API Design
+8. MVP Scope
+9. Development Roadmap
+10. Testing Plan
+11. Security Design
+12. Future Scaling Strategy
+
+Do not start coding immediately.
+
+First create the complete backend blueprint that developers will follow before implementation begins.

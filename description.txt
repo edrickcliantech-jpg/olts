@@ -1,0 +1,29 @@
+Sidebar Layout Update
+
+Separate the Settings button from the main sidebar navigation.
+
+The Settings button should be placed in its own container above the sidebar, aligned with the sidebar's left edge. It should sit outside the sidebar with a small vertical gap between them.
+
+Layout should look like this:
+
+┌───────┐
+│ ⚙     │   ← Standalone Settings container
+└───────┘
+
+      ↓ small gap
+
+┌──────────────┐
+│ 🏠 OLT       │
+│ 📊 Dashboard │
+│ 👥 Subscribers │
+│ 📈 Graphs    │
+│ 🔔 Alerts    │
+└──────────────┘
+
+Requirements:
+- The Settings button is NOT part of the sidebar menu.
+- It has its own rounded container/card.
+- Keep the same visual style (background, border radius, icon size, colors, shadows).
+- Align it horizontally with the sidebar.
+- Do not redesign the sidebar.
+- Only separate the Settings control from the navigation and place it above the sidebar.

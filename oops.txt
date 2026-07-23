@@ -1,0 +1,1 @@
+ops i delete the olt in the settings/olt-config/olts then but why is the command also in settings/olt-config/commands also was deleted ?

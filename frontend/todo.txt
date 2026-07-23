@@ -1,0 +1,10 @@
+thread 'tokio-runtime-worker' (12408) panicked at turbopack\crates\turbo-tasks-backend\src\backend\operation\mod.rs:225:17:
+Failed to restore task data (corrupted database or bug): Meta for batch of 3 tasks
+
+Caused by:
+    0: Looking up typed data for 3 tasks from database failed
+    1: Unable to open static sorted file referenced from 00000009.meta
+    2: Unable to open static sorted file 00000005.sst
+    3: Failed to open SST file C:\Users\Edrick\Desktop\OLT-API\frontend\.next\dev\cache/turbopack\f37fad94\00000005.sst
+    4: The system cannot find the file specified. (os error 2)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

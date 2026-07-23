@@ -1,0 +1,1 @@
+but why if i go to setting/scan the routes disovery is not getting all routes and ui permission discovery not get all ? it was fixed yesterday but i think when i add the settings/olt side it was ruined

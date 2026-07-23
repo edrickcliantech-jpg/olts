@@ -1,0 +1,44 @@
+Graph Section Specification
+
+The Graphs page is a monitoring dashboard that displays real-time and
+historical performance metrics for each OLT control board. I already
+have the backend and graph functionality. The goal is to improve the
+layout, responsiveness, filtering, and user experience without changing
+the existing data source.
+
+Header Controls - OLT Selector: Dropdown to choose an OLT. Changing the
+OLT refreshes every graph. - Navigation Tabs: - Graphs (active) - OLT -
+Uplink - PON - Traffic - Signal
+
+Dashboard Layout - Desktop: 2 graphs per row - Tablet: 2 graphs per
+row - Mobile: 1 graph per row - Equal card sizes with: - Board name -
+Graph title - Line chart - Current, Minimum, Maximum values - Color
+legend
+
+Graph Categories - CPU Environment Temperature - Fan Speed - Daily CPU
+Usage per board - Daily Memory Usage per board - Daily MAC Table Usage
+
+Graph Requirements - X-axis: Time - Y-axis: Metric value - Smooth line
+chart - Auto scaling - Grid lines - Tooltip on hover - Legend - Current,
+Min, Max values - Responsive resizing
+
+Filtering - Changing the selected OLT reloads all graphs. - Fetch only
+the selected OLT’s data. - Preserve the selected tab.
+
+Performance - Lazy load graphs. - Cache previously loaded data. - Avoid
+unnecessary API calls. - Show loading skeletons while fetching.
+
+UI Improvements - Modern monitoring dashboard. - Consistent spacing. -
+Equal card sizes. - Rounded corners. - Soft shadows. - Dark theme
+matching the application. - Responsive layout. - Smooth hover
+animations. - Clean typography. - Proper alignment and padding.
+
+Important Do NOT modify: - Backend APIs - Database structure - Graph
+data logic - Data fetching endpoints - Chart calculations
+
+Only improve: - Frontend layout - Responsiveness - Component structure -
+Styling - User experience - Performance optimization - Code
+organization - Reusable graph components
+
+The code should be modular, maintainable, and easy to extend with new
+graph types or board metrics in the future.

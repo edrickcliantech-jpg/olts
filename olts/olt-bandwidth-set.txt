@@ -1,0 +1,36 @@
+
+
+Test 30 Mbps
+
+interface gpon 0/0
+ont modify 0 0 ont-lineprofile-id 40
+quit
+
+undo service-port 0
+service-port 0 vlan 3073 gpon 0/0/0 ont 0 gemport 1 multi-service user-vlan 3073 tag-transform translate inbound traffic-table index 42 outbound traffic-table index 41
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Test 50 Mbps
+
+interface gpon 0/0
+ont modify 0 0 ont-lineprofile-id 50
+quit
+
+undo service-port 0
+service-port 0 vlan 3073 gpon 0/0/0 ont 0 gemport 1 multi-service user-vlan 3073 tag-transform translate inbound traffic-table index 32 outbound traffic-table index 31
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Test 100 Mbps
+
+interface gpon 0/0
+ont modify 0 0 ont-lineprofile-id 60
+quit
+
+undo service-port 0
+service-port 0 vlan 3073 gpon 0/0/0 ont 0 gemport 1 multi-service user-vlan 3073 tag-transform translate inbound traffic-table index 52 outbound traffic-table index 51
+
+
+
+trafic
+
+display ont traffic 0/0 0

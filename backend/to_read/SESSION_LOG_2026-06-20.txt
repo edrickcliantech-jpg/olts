@@ -1,0 +1,134 @@
+SESSION LOG — June 20, 2026
+============================
+
+## Goal
+Build and refine a FastAPI backend MVP for managing a Huawei MA5683T OLT via SSH.
+
+## What Was Done
+
+### 1. Direct OLT Investigation (4x fresh SSH sessions)
+- Tested `save`, `display saved-configuration`, `display esl`, `display service-port`, `display dba-profile` — many trigger interactive prompts.
+- Confirmed working single-line commands:
+  - `display esl online-info all` → "Total: 0"
+  - `display ont info 0 1 all` → "There is no ONT available"
+  - `display alarm active all` → then needs Enter to show alarms
+- Confirmed non-working commands still:
+  - `display ont optical-info` (all variants) — NOT supported
+  - `display ont traffic` — NOT supported
+  - `display version` — empty through exec_command
+- Noted: interactive prompt `{ ... }:` corrupts next command if unhandled.
+
+### 2. Documentation Updates
+- `to_read/START_HERE.md` — Major rewrite with current endpoint table, verified commands table, SSH notes, known issues.
+- `to_read/README.md` — Updated with all 13 endpoints, key features.
+- `to_read/LIVE_ENDPOINT_CHECK_AND_REBOOT_UPDATE.md` — Added SSH pagination/prompt handling details, blacklist fix, new ONU endpoints docs.
+
+### 3. Swagger/Route Fixes
+- `app/api/routes/olt.py` — Removed non-working examples (`display ont optical-info`, `display ont traffic`). Added working examples (`display ont statistics performance`, `display ont port attribute`, `display esl online-info all`).
+
+### 4. Housekeeping
+- Removed `_run_server.py`
+- Removed all `__pycache__/` directories
+- Added `.gitignore`
+- Added `.env.example`
+- Ran 23/23 tests (all passing)
+
+## Current State
+- 23 tests passing (13 API + 10 parser)
+- All documentation up to date
+- Code clean of temp files
+
+## Latest Session: Fixed display ont port attribute + Offline ONU Check
+
+### What was wrong
+- `display ont port attribute 0/0 0 1` returns "Unknown command" — confirmed by OLT test. The command only supports `catv` subcommand for CATV RF overlay, not GPON ONU ports.
+- `display ont port info` also doesn't exist.
+- No working replacement command for ONU port status on this firmware.
+
+### What was fixed
+1. **Driver** (`app/drivers/huawei/driver.py`): `get_onu_ports` still calls `display ont port attribute` (only available command), but now gracefully handled.
+2. **Parser** (`app/drivers/huawei/parsers.py`): `parse_onu_ports` now checks for "Unknown command" in output — returns empty list if hit.
+3. **Test** (`tests/test_api.py`): MOCK_PORTS now returns "Unknown command" and test expects empty list.
+4. **Swagger docs** (`app/api/routes/onu.py`): `/onu/{id}/ports` description now notes firmware limitation.
+5. **Swagger docs** (`app/api/routes/olt.py`): Removed `display ont port attribute` from the command reference table.
+6. **Documentation** (START_HERE.md, LIVE_ENDPOINT_CHECK.md, README.md): Updated firmware limitations table, removed non-working commands, added offline ONU monitoring docs.
+
+### How to see offline ONUs
+- `GET /onu/?frame=0&slot=0&port=0` — already works, shows all ONTs with their `state` (online/offline)
+- `display esl online-info all` is for VoIP subscribers only, not GPON ONU connectivity
+
+### Verified non-working commands (all confirmed by direct OTL test):
+- `display ont port attribute` — only CATV
+- `display ont port info` — doesn't exist
+- `display ont optical-info` — not supported
+- `display ont traffic` — not supported  
+- `display ont state` — doesn't exist
+- `display ont online-fail` — doesn't exist
+- `display ont customized-info` — doesn't exist
+- `display ont load` — doesn't exist
+- `display ont pots` — doesn't exist
+
+### VLAN Configuration Discovered
+- 3 smart/common VLANs: 1 (default), 200 (service), 800 (management)
+- VLAN 800 has vlanif800 with IP 10.80.0.2/20 (currently DOWN)
+- VLAN 200 has no L3 interface (L2 only for PPPoE)
+- All VLANs on uplink ports 0/8/0 and 0/8/1 (H801X2CS 10GE board)
+- Working VLAN commands: `display vlan all`, `display vlan {id}`, `display vlan number`, `display interface vlanif {id}`
+
+### Line Profile & DBA Profile Commands Discovered
+- `display ont-lineprofile gpon all` — WORKS! Shows 5 GPON line profiles (IDs 0,1,2,3,20)
+- `display ont-lineprofile gpon profile-id {id}` — WORKS for profile detail
+- `display ont-lineprofile gpon profile-name {name}` — WORKS for name-based detail  
+- `display ont line-profile` (with space) — DOES NOT EXIST (must be hyphenated: `ont-lineprofile`)
+- `display dba-profile all` — WORKS! 1 DBA profile: ID 0, assure 8192/max 20480
+- `display service-port all` — WORKS ("No service virtual port")
+- Profile 20 `PPPoE_200` is the PPPoE service profile for VLAN 200
+- Creating: `ont-lineprofile gpon profile-name CUSTOM` → `ont-port 1 eth 1` → `commit`
+
+### User Management Commands (Needs Verification)
+- From `response.txt` and direct OLT help queries:
+  - `terminal user name` — interactive password change (help confirmed, NOT executed)
+  - `ssh user root authentication-type password` — seen in running config
+  - `terminal user-profile modify passwordperiod/usernameperiod` — password policy
+  - `terminal user add/delete/modify` — user management
+- Current SSH users: `root` + `smartoltusr` (both password auth)
+- Added to Swagger docs with `[verify]` tag
+- Added to START_HERE.md under "User Management (Needs Verification)" section
+
+### Swagger/docs updated with VLAN + profile + user commands
+- Added `display vlan all`, `display vlan 200`, `display vlan number`, `display interface vlanif 800` to route examples and description table
+- Removed `display ont port attribute 0/0 0 1` from examples list (it doesn't work)
+- Updated START_HERE.md and LIVE_ENDPOINT_CHECK.md with VLAN findings
+
+### Notable OTL behavior: spaces between F/S/P and ONU ID tokens are being consumed by the OLT when echoed back. Commands that work correctly (like `display ont statistics performance 0/0 0 1 current-15minutes`) still process correctly despite the display artifact.
+
+### Session 3 (June 20, 2026 - cont.): Documentation Cleanup & Accuracy Fixes
+
+Fixed inaccurate documentation in multiple files:
+- **START_HERE.md**: Major rewrite — removed `display ont port attribute` from verified commands (it only works for CATV), added to non-working table. Restructured with cleaner verified/non-working/needs-verification sections. Added line profile table, VLAN table, known issues list, source file index.
+- **LIVE_ENDPOINT_CHECK.md**: Fixed `display ont port attribute` moved from "Working" to "Not Working" table. Updated `display version` note (works via invoke_shell but not exec_command). Updated ONU ports section to reflect empty-list behavior.
+- **README.md**: Simplified firmware notes, removed stale references.
+- **Session log**: Updated with this session's changes.
+
+### Current Status
+- 23 tests passing (13 API + 10 parser)
+- All documentation accurate and consistent
+- No stale or misleading command references remaining
+
+## Next Steps for Future Sessions
+1. Fix `/olt/info` — find why `display version` returns empty through paramiko exec_command (works in interactive shell)
+2. Find working optical command for MA5600V800R018C00 — try `display ont optical-module-info` or alternative
+3. Consider switching `/olt/execute` to allowlist of `display` commands instead of blacklist
+4. Add database storage for ONT inventory, signal history, OLT nodes
+5. Implement auth flow (JWT + DB users/olts tables per FUTURE_AUTH_AND_DB_PLAN.txt)
+6. Explore more useful commands: `display interface vlanif`, `display mac-address`, `display vlan all`
+
+## Critical Context (do not lose)
+- OLT: 192.168.80.88:22 / root:Admin@1234
+- Board: slots 0,1 (H805GPFD) + 6 (H802SCUN active) + 8 (H801X2CS)
+- Firmware: MA5600V800R018C00 / SPH209
+- No ONUs connected — all ONU endpoints return empty/"does not exist"
+- Port 8001 has ghost TIME_WAIT issue on Windows — use 8003 for temp test server
+- SSH session limit: ~2-3 concurrent
+- Background messages from OLT ("The percentage of saved data on 6 slot's control board is: X%") can corrupt session
+- "?" char must never be sent through API — triggers interactive help mode
