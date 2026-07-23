@@ -67,7 +67,7 @@ export const NAV_ITEMS: NavItem[] = [
         { label: "OLT Configuration", permission: "manage_olt", children: [
           { label: "OLTs", href: "/settings/olt-config/olts", permission: "manage_olt" },
           { label: "Commands", href: "/settings/olt-config/commands", permission: "manage_olt" },
-          { label: "Plan Settings", href: "/settings/dba-profiles", permission: "manage_olt" },
+          { label: "Plan Config", href: "/settings/olt-config/olt-plan-config", permission: "manage_olt" },
         ]},
       ]},
     ],
